@@ -8,7 +8,7 @@ In Morocco, every hanout tracks customer credit in a paper notebook — who owes
 
 - **Backend:** Laravel (current stable) / PHP 8.3, Sanctum Bearer auth, MariaDB
 - **Frontend:** React 19 + Vite, plain CSS
-- **UI:** French, money in MAD (dirhams)
+- **UI:** French, money in MAD (dirhams) — modern emerald design (Plus Jakarta Sans, inline SVG icon set, light/dark mode)
 
 ## Features
 
