@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { formatMAD } from '../lib/utils'
 import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { IconCheck, IconPlus, IconSearch, IconTrash, IconUsers, IconX } from '../components/icons'
 
 export default function ClientsPage() {
   const { canWrite, canDelete, isLecteur } = useAuth()
@@ -62,10 +63,23 @@ export default function ClientsPage() {
   return (
     <div>
       <div className="page-head">
-        <h1 className="page-title">Clients</h1>
+        <h1 className="page-title">
+          <span className="icon-chip">
+            <IconUsers size={20} />
+          </span>
+          Clients
+        </h1>
         {canWrite ? (
           <button type="button" className="btn btn-primary" onClick={() => setShowForm((s) => !s)}>
-            {showForm ? 'Annuler' : '+ Nouveau client'}
+            {showForm ? (
+              <>
+                <IconX size={16} /> Annuler
+              </>
+            ) : (
+              <>
+                <IconPlus size={16} /> Nouveau client
+              </>
+            )}
           </button>
         ) : null}
       </div>
@@ -90,24 +104,29 @@ export default function ClientsPage() {
               <input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
             </Field>
           </div>
-          <button type="submit" className="btn btn-primary">Enregistrer</button>
+          <button type="submit" className="btn btn-primary">
+            <IconCheck size={16} /> Enregistrer
+          </button>
         </form>
       ) : null}
 
       <div className="toolbar">
-        <input
-          type="search"
-          placeholder="Rechercher un client…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="search-input"
-        />
+        <div className="search-wrap">
+          <IconSearch size={18} />
+          <input
+            type="search"
+            placeholder="Rechercher un client…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="search-input"
+          />
+        </div>
       </div>
 
       {loading ? (
         <Spinner />
       ) : clients.length === 0 ? (
-        <EmptyState>Aucun client trouvé.</EmptyState>
+        <EmptyState icon={IconUsers}>Aucun client trouvé.</EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -139,7 +158,7 @@ export default function ClientsPage() {
                     </Link>
                     {canDelete ? (
                       <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(c.id, c.nom)}>
-                        Supprimer
+                        <IconTrash size={15} /> Supprimer
                       </button>
                     ) : null}
                   </td>
