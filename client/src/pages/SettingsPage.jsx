@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { IconCheck, IconLock, IconSettings, IconStore } from '../components/icons'
 
 export default function SettingsPage() {
   const { shop, setShop } = useAuth()
@@ -66,12 +67,22 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <h1 className="page-title">Paramètres</h1>
+      <h1 className="page-title">
+        <span className="icon-chip">
+          <IconSettings size={20} />
+        </span>
+        Paramètres
+      </h1>
       <ErrorBox error={error} onClose={() => setError('')} />
       <SuccessBox message={success} />
 
       <form className="card form-card" onSubmit={submitShop}>
-        <h2>Profil de la boutique</h2>
+        <div className="section-head">
+          <span className="icon-chip">
+            <IconStore size={19} />
+          </span>
+          <h2>Profil de la boutique</h2>
+        </div>
         <div className="form-grid">
           <Field label="Nom de la boutique *">
             <input value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })} required />
@@ -89,11 +100,18 @@ export default function SettingsPage() {
             <input value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} />
           </Field>
         </div>
-        <button type="submit" className="btn btn-primary">Enregistrer</button>
+        <button type="submit" className="btn btn-primary">
+          <IconCheck size={16} /> Enregistrer
+        </button>
       </form>
 
       <form className="card form-card" onSubmit={submitPassword}>
-        <h2>Changer le mot de passe</h2>
+        <div className="section-head">
+          <span className="icon-chip">
+            <IconLock size={19} />
+          </span>
+          <h2>Changer le mot de passe</h2>
+        </div>
         <ErrorBox error={pwError} onClose={() => setPwError('')} />
         <SuccessBox message={pwSuccess} />
         <div className="form-grid">
@@ -107,7 +125,9 @@ export default function SettingsPage() {
             <input type="password" value={pw.password_confirmation} onChange={(e) => setPw({ ...pw, password_confirmation: e.target.value })} required autoComplete="new-password" />
           </Field>
         </div>
-        <button type="submit" className="btn btn-primary">Changer le mot de passe</button>
+        <button type="submit" className="btn btn-primary">
+          <IconCheck size={16} /> Changer le mot de passe
+        </button>
       </form>
     </div>
   )
