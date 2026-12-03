@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { CATEGORIES_DEPENSE, formatMAD, formatDateFr } from '../lib/utils'
-import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { Badge, EmptyState, ErrorBox, Field, Spinner, StatCard, SuccessBox } from '../components/ui'
+import { IconCheck, IconEdit, IconPlus, IconTrash, IconWallet } from '../components/icons'
 
 const empty = { libelle: '', categorie: 'autre', montant: '', date_depense: '', note: '' }
 
@@ -86,10 +87,15 @@ export default function DepensesPage() {
   return (
     <div>
       <div className="page-head">
-        <h1 className="page-title">Dépenses</h1>
+        <h1 className="page-title">
+          <span className="icon-chip">
+            <IconWallet size={20} />
+          </span>
+          Dépenses
+        </h1>
         {canWrite ? (
           <button type="button" className="btn btn-primary" onClick={() => { setEditing(null); setForm(empty); setShowForm((s) => !s) }}>
-            + Nouvelle dépense
+            <IconPlus size={16} /> Nouvelle dépense
           </button>
         ) : null}
       </div>
@@ -99,15 +105,14 @@ export default function DepensesPage() {
 
       {totaux ? (
         <div className="stats-grid">
-          <div className="stat-card accent-orange">
-            <div className="stat-label">Total du mois</div>
-            <div className="stat-value">{formatMAD(totaux.total_mois ?? totaux.total ?? 0)}</div>
-          </div>
+          <StatCard
+            label="Total du mois"
+            value={formatMAD(totaux.total_mois ?? totaux.total ?? 0)}
+            accent="orange"
+            icon={IconWallet}
+          />
           {CATEGORIES_DEPENSE.map((c) => (
-            <div className="stat-card" key={c.value}>
-              <div className="stat-label">{c.label}</div>
-              <div className="stat-value">{formatMAD(totauxParCat[c.value] ?? 0)}</div>
-            </div>
+            <StatCard key={c.value} label={c.label} value={formatMAD(totauxParCat[c.value] ?? 0)} />
           ))}
         </div>
       ) : null}
@@ -136,7 +141,9 @@ export default function DepensesPage() {
               <input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
             </Field>
           </div>
-          <button type="submit" className="btn btn-primary">Enregistrer</button>
+          <button type="submit" className="btn btn-primary">
+            <IconCheck size={16} /> Enregistrer
+          </button>
         </form>
       ) : null}
 
@@ -152,7 +159,7 @@ export default function DepensesPage() {
       {loading ? (
         <Spinner />
       ) : depenses.length === 0 ? (
-        <EmptyState>Aucune dépense.</EmptyState>
+        <EmptyState icon={IconWallet}>Aucune dépense.</EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -178,12 +185,12 @@ export default function DepensesPage() {
                   <td className="row-actions">
                     {canWrite ? (
                       <button type="button" className="btn btn-ghost btn-sm" onClick={() => openEdit(d)}>
-                        Modifier
+                        <IconEdit size={15} /> Modifier
                       </button>
                     ) : null}
                     {canDelete ? (
                       <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(d)}>
-                        Supprimer
+                        <IconTrash size={15} /> Supprimer
                       </button>
                     ) : null}
                   </td>
