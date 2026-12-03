@@ -3,6 +3,7 @@ import {
   calculerSolde,
   estEnRetard,
   formatMAD,
+  initials,
   joursDepuis,
   resteAPayer,
   round2,
@@ -101,5 +102,18 @@ describe('joursDepuis', () => {
   })
   it('retourne null sans date', () => {
     expect(joursDepuis(null)).toBeNull()
+  })
+})
+
+describe('initials — initiales pour les avatars', () => {
+  it('deux mots : première lettre de chacun', () => {
+    expect(initials('Mohamed Ali')).toBe('MA')
+  })
+  it('un seul mot : deux premières lettres', () => {
+    expect(initials('Fatima')).toBe('FA')
+  })
+  it('nom vide : point d’interrogation', () => {
+    expect(initials('')).toBe('?')
+    expect(initials(null)).toBe('?')
   })
 })
