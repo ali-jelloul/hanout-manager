@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { ErrorBox, Field } from '../components/ui'
+import { IconStore } from '../components/icons'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -32,7 +33,9 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-logo">🏪</div>
+        <div className="auth-logo">
+          <IconStore size={34} />
+        </div>
         <h1>Hanout Manager</h1>
         <p className="auth-sub">La gestion de votre hanout, simple et claire.</p>
         <form onSubmit={submit}>
