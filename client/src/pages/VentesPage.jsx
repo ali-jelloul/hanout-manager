@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { formatMAD, formatDateFr, totalLigne, totalVente } from '../lib/utils'
-import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { Badge, EmptyState, ErrorBox, Field, Spinner, StatCard, SuccessBox } from '../components/ui'
+import { IconBanknote, IconCheck, IconClock, IconCreditCard, IconPlus, IconReceipt, IconX } from '../components/icons'
 
 export default function VentesPage() {
   const { canWrite, isLecteur } = useAuth()
@@ -89,32 +90,43 @@ export default function VentesPage() {
 
   return (
     <div>
-      <h1 className="page-title">Ventes</h1>
+      <h1 className="page-title">
+        <span className="icon-chip">
+          <IconReceipt size={20} />
+        </span>
+        Ventes
+      </h1>
       {isLecteur ? <p><Badge tone="info">Lecture seule</Badge></p> : null}
       <ErrorBox error={error} onClose={() => setError('')} />
       <SuccessBox message={success} />
 
       {caisse ? (
         <div className="stats-grid">
-          <div className="stat-card accent-green">
-            <div className="stat-label">Caisse du jour — total</div>
-            <div className="stat-value">{formatMAD(caisse.total)}</div>
-            <div className="stat-sub">{caisse.nombre || 0} vente(s)</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Espèces</div>
-            <div className="stat-value">{formatMAD(caisse.especes)}</div>
-          </div>
-          <div className="stat-card accent-red">
-            <div className="stat-label">Crédit</div>
-            <div className="stat-value">{formatMAD(caisse.credit)}</div>
-          </div>
+          <StatCard
+            label="Caisse du jour — total"
+            value={formatMAD(caisse.total)}
+            sub={`${caisse.nombre || 0} vente(s)`}
+            accent="green"
+            icon={IconReceipt}
+          />
+          <StatCard label="Espèces" value={formatMAD(caisse.especes)} icon={IconBanknote} />
+          <StatCard
+            label="Crédit"
+            value={formatMAD(caisse.credit)}
+            accent="red"
+            icon={IconCreditCard}
+          />
         </div>
       ) : null}
 
       {canWrite ? (
         <form className="card form-card" onSubmit={submit}>
-          <h2>🧾 Nouvelle vente</h2>
+          <div className="section-head">
+            <span className="icon-chip">
+              <IconReceipt size={19} />
+            </span>
+            <h2>Nouvelle vente</h2>
+          </div>
           <div className="vente-lignes">
             {lignesAvecPrix.map((l, i) => (
               <div key={i} className="vente-ligne">
@@ -137,25 +149,25 @@ export default function VentesPage() {
                 />
                 <span className="ligne-total">{formatMAD(l.sousTotal)}</span>
                 {lignes.length > 1 ? (
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLignes((ls) => ls.filter((_, j) => j !== i))}>
-                    ✕
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setLignes((ls) => ls.filter((_, j) => j !== i))} aria-label="Retirer la ligne">
+                    <IconX size={16} />
                   </button>
                 ) : null}
               </div>
             ))}
           </div>
           <button type="button" className="btn btn-ghost" onClick={() => setLignes((ls) => [...ls, { produit_id: '', quantite: 1 }])}>
-            + Ajouter une ligne
+            <IconPlus size={16} /> Ajouter une ligne
           </button>
 
           <div className="form-grid">
             <Field label="Mode de paiement">
               <div className="toggle-group" role="group" aria-label="Mode de paiement">
                 <button type="button" className={paiement === 'especes' ? 'toggle active' : 'toggle'} onClick={() => setPaiement('especes')}>
-                  💵 Espèces
+                  <IconBanknote size={17} /> Espèces
                 </button>
                 <button type="button" className={paiement === 'credit' ? 'toggle active' : 'toggle'} onClick={() => setPaiement('credit')}>
-                  📒 Crédit
+                  <IconCreditCard size={17} /> Crédit
                 </button>
               </div>
             </Field>
@@ -180,13 +192,18 @@ export default function VentesPage() {
             Total : <strong>{formatMAD(total)}</strong>
           </div>
           <button type="submit" className="btn btn-primary">
-            Enregistrer la vente
+            <IconCheck size={16} /> Enregistrer la vente
           </button>
         </form>
       ) : null}
 
       <section className="card">
-        <h2>Historique des ventes</h2>
+        <div className="section-head">
+          <span className="icon-chip">
+            <IconClock size={19} />
+          </span>
+          <h2>Historique des ventes</h2>
+        </div>
         <div className="toolbar">
           <input type="date" value={filtreDate} onChange={(e) => setFiltreDate(e.target.value)} className="filter-select" />
           <select value={filtrePaiement} onChange={(e) => setFiltrePaiement(e.target.value)} className="filter-select">
@@ -198,7 +215,7 @@ export default function VentesPage() {
         {loading ? (
           <Spinner />
         ) : ventes.length === 0 ? (
-          <EmptyState>Aucune vente pour ces filtres.</EmptyState>
+          <EmptyState icon={IconReceipt}>Aucune vente pour ces filtres.</EmptyState>
         ) : (
           <div className="table-wrap">
             <table className="table">
