@@ -3,6 +3,8 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { roleLabel } from '../lib/utils'
 import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { IconCheck, IconPlus, IconTrash, IconUsers, IconX } from '../components/icons'
+import { initials } from '../lib/utils'
 
 export default function EquipePage() {
   const { user } = useAuth()
@@ -80,9 +82,22 @@ export default function EquipePage() {
   return (
     <div>
       <div className="page-head">
-        <h1 className="page-title">Équipe</h1>
+        <h1 className="page-title">
+          <span className="icon-chip">
+            <IconUsers size={20} />
+          </span>
+          Équipe
+        </h1>
         <button type="button" className="btn btn-primary" onClick={() => setShowForm((s) => !s)}>
-          {showForm ? 'Annuler' : '+ Ajouter un membre'}
+          {showForm ? (
+            <>
+              <IconX size={16} /> Annuler
+            </>
+          ) : (
+            <>
+              <IconPlus size={16} /> Ajouter un membre
+            </>
+          )}
         </button>
       </div>
       <p className="muted">
@@ -116,14 +131,16 @@ export default function EquipePage() {
               <input type="password" value={form.password_confirmation} onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })} required autoComplete="new-password" />
             </Field>
           </div>
-          <button type="submit" className="btn btn-primary">Ajouter</button>
+          <button type="submit" className="btn btn-primary">
+            <IconCheck size={16} /> Ajouter
+          </button>
         </form>
       ) : null}
 
       {loading ? (
         <Spinner />
       ) : membres.length === 0 ? (
-        <EmptyState>Aucun membre.</EmptyState>
+        <EmptyState icon={IconUsers}>Aucun membre.</EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -139,8 +156,11 @@ export default function EquipePage() {
               {membres.map((m) => (
                 <tr key={m.id}>
                   <td>
-                    {m.name}
-                    {m.id === user?.id ? <span className="muted"> (vous)</span> : null}
+                    <span className="list-row-label">
+                      <span className="avatar avatar-sm">{initials(m.name)}</span>
+                      {m.name}
+                      {m.id === user?.id ? <span className="muted"> (vous)</span> : null}
+                    </span>
                   </td>
                   <td>{m.email}</td>
                   <td>
@@ -158,7 +178,7 @@ export default function EquipePage() {
                       <option value="lecteur">Lecteur</option>
                     </select>
                     <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(m)}>
-                      Supprimer
+                      <IconTrash size={15} /> Supprimer
                     </button>
                   </td>
                 </tr>
