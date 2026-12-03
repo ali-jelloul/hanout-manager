@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { calculerSolde, formatMAD, formatDateFr, resteAPayer } from '../lib/utils'
-import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { Badge, EmptyState, ErrorBox, Field, Spinner, StatCard, SuccessBox } from '../components/ui'
+import { IconBanknote, IconCheck, IconCreditCard, IconEdit, IconPlus, IconReceipt, IconTrash, IconTruck } from '../components/icons'
 
 export default function FournisseursPage() {
   const { canWrite, canDelete, isLecteur } = useAuth()
@@ -104,10 +105,15 @@ export default function FournisseursPage() {
   return (
     <div>
       <div className="page-head">
-        <h1 className="page-title">Fournisseurs</h1>
+        <h1 className="page-title">
+          <span className="icon-chip">
+            <IconTruck size={20} />
+          </span>
+          Fournisseurs
+        </h1>
         {canWrite ? (
           <button type="button" className="btn btn-primary" onClick={() => { setEditing(null); setForm({ nom: '', telephone: '', adresse: '', notes: '' }); setShowForm((s) => !s) }}>
-            + Nouveau fournisseur
+            <IconPlus size={16} /> Nouveau fournisseur
           </button>
         ) : null}
       </div>
@@ -132,14 +138,16 @@ export default function FournisseursPage() {
               <input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
             </Field>
           </div>
-          <button type="submit" className="btn btn-primary">Enregistrer</button>
+          <button type="submit" className="btn btn-primary">
+            <IconCheck size={16} /> Enregistrer
+          </button>
         </form>
       ) : null}
 
       {loading ? (
         <Spinner />
       ) : items.length === 0 ? (
-        <EmptyState>Aucun fournisseur.</EmptyState>
+        <EmptyState icon={IconTruck}>Aucun fournisseur.</EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -163,12 +171,12 @@ export default function FournisseursPage() {
                     </button>
                     {canWrite ? (
                       <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setEditing(f); setForm({ nom: f.nom, telephone: f.telephone || '', adresse: f.adresse || '', notes: f.notes || '' }); setShowForm(true) }}>
-                        Modifier
+                        <IconEdit size={15} /> Modifier
                       </button>
                     ) : null}
                     {canDelete ? (
                       <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(f)}>
-                        Supprimer
+                        <IconTrash size={15} /> Supprimer
                       </button>
                     ) : null}
                   </td>
@@ -186,24 +194,26 @@ export default function FournisseursPage() {
             {selected.telephone || '—'} · {selected.adresse || '—'}
           </p>
           <div className="stats-grid">
-            <div className="stat-card">
-              <div className="stat-label">Total dettes</div>
-              <div className="stat-value">{formatMAD(selected.total_dettes)}</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-label">Total payé</div>
-              <div className="stat-value">{formatMAD(selected.total_paiements)}</div>
-            </div>
-            <div className={`stat-card ${soldeSel > 0 ? 'accent-red' : 'accent-green'}`}>
-              <div className="stat-label">Solde dû au fournisseur</div>
-              <div className="stat-value">{formatMAD(soldeSel)}</div>
-            </div>
+            <StatCard label="Total dettes" value={formatMAD(selected.total_dettes)} icon={IconReceipt} />
+            <StatCard label="Total payé" value={formatMAD(selected.total_paiements)} icon={IconBanknote} />
+            <StatCard
+              label="Solde dû au fournisseur"
+              value={formatMAD(soldeSel)}
+              accent={soldeSel > 0 ? 'red' : 'green'}
+              icon={IconCreditCard}
+              hero={soldeSel > 0}
+            />
           </div>
 
           {canWrite ? (
             <div className="dashboard-grid">
               <form className="form-card" onSubmit={addDette}>
-                <h3>➕ Ajouter une dette</h3>
+                <div className="section-head">
+                  <span className="icon-chip">
+                    <IconPlus size={19} />
+                  </span>
+                  <h3>Ajouter une dette</h3>
+                </div>
                 <Field label="Montant (MAD) *">
                   <input type="number" min="0.01" step="0.01" value={dette.montant} onChange={(e) => setDette({ ...dette, montant: e.target.value })} required />
                 </Field>
@@ -213,10 +223,17 @@ export default function FournisseursPage() {
                 <Field label="Date">
                   <input type="date" value={dette.date_dette} onChange={(e) => setDette({ ...dette, date_dette: e.target.value })} />
                 </Field>
-                <button type="submit" className="btn btn-primary">Enregistrer la dette</button>
+                <button type="submit" className="btn btn-primary">
+                  <IconCheck size={16} /> Enregistrer la dette
+                </button>
               </form>
               <form className="form-card" onSubmit={addPaiement}>
-                <h3>💰 Enregistrer un paiement</h3>
+                <div className="section-head">
+                  <span className="icon-chip">
+                    <IconBanknote size={19} />
+                  </span>
+                  <h3>Enregistrer un paiement</h3>
+                </div>
                 <Field label="Montant (MAD) *">
                   <input type="number" min="0.01" step="0.01" value={paiement.montant} onChange={(e) => setPaiement({ ...paiement, montant: e.target.value })} required />
                 </Field>
@@ -234,7 +251,9 @@ export default function FournisseursPage() {
                     Reste à payer après ce paiement : <strong>{formatMAD(resteAPayer(soldeSel, paiement.montant))}</strong>
                   </p>
                 ) : null}
-                <button type="submit" className="btn btn-primary">Enregistrer le paiement</button>
+                <button type="submit" className="btn btn-primary">
+                  <IconCheck size={16} /> Enregistrer le paiement
+                </button>
               </form>
             </div>
           ) : null}
