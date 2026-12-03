@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { ErrorBox, Field } from '../components/ui'
+import { IconStore } from '../components/icons'
 
 const empty = {
   shopNom: '',
@@ -64,7 +65,9 @@ export default function RegisterPage() {
   return (
     <div className="auth-page">
       <div className="auth-card auth-card-wide">
-        <div className="auth-logo">🏪</div>
+        <div className="auth-logo">
+          <IconStore size={34} />
+        </div>
         <h1>Créer ma boutique</h1>
         <p className="auth-sub">
           Créez votre boutique et votre compte administrateur en une seule étape.
