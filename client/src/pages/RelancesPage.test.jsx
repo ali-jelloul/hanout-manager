@@ -41,7 +41,7 @@ describe('RelancesPage', () => {
     await waitFor(() => expect(screen.getByText('Fatima')).toBeInTheDocument())
     expect(screen.getByText('En retard (+30 jours)')).toBeInTheDocument()
     expect(screen.getByText('350,00 MAD')).toBeInTheDocument()
-    const wa = screen.getByText('💬 Envoyer par WhatsApp')
+    const wa = screen.getByText('Envoyer par WhatsApp')
     expect(wa.closest('a')).toHaveAttribute('href', 'https://wa.me/212612345678?text=Bonjour')
     expect(wa.closest('a')).toHaveAttribute('target', '_blank')
     // Le client récent n'a pas de badge de retard
