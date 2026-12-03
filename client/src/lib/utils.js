@@ -84,3 +84,12 @@ export const ROLES = {
 export function roleLabel(role) {
   return ROLES[role] || role || '—'
 }
+
+/** Initiales d'un nom pour les avatars (ex. « Mohamed Ali » → « MA »). */
+export function initials(name) {
+  if (!name) return '?'
+  const parts = String(name).trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+}
