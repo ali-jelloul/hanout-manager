@@ -3,6 +3,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { CATEGORIES_PRODUIT, formatMAD } from '../lib/utils'
 import { Badge, EmptyState, ErrorBox, Field, Spinner, SuccessBox } from '../components/ui'
+import { IconAlertTriangle, IconBox, IconCheck, IconEdit, IconPlus, IconSearch, IconTrash } from '../components/icons'
 
 const empty = { nom: '', categorie: 'Alimentation', prix_achat: '', prix_vente: '', stock: '', seuil_alerte: '5', code_barres: '' }
 
@@ -99,10 +100,15 @@ export default function ProduitsPage() {
   return (
     <div>
       <div className="page-head">
-        <h1 className="page-title">Produits</h1>
+        <h1 className="page-title">
+          <span className="icon-chip">
+            <IconBox size={20} />
+          </span>
+          Produits
+        </h1>
         {canWrite ? (
           <button type="button" className="btn btn-primary" onClick={openNew}>
-            + Nouveau produit
+            <IconPlus size={16} /> Nouveau produit
           </button>
         ) : null}
       </div>
@@ -112,7 +118,9 @@ export default function ProduitsPage() {
 
       {alertes.length > 0 ? (
         <section className="alert-box">
-          <strong>⚠️ Alertes stock ({alertes.length})</strong>
+          <strong>
+            <IconAlertTriangle size={17} /> Alertes stock ({alertes.length})
+          </strong>
           <ul>
             {alertes.map((p) => (
               <li key={p.id}>
@@ -153,12 +161,17 @@ export default function ProduitsPage() {
               <input value={form.code_barres} onChange={(e) => setForm({ ...form, code_barres: e.target.value })} />
             </Field>
           </div>
-          <button type="submit" className="btn btn-primary">Enregistrer</button>
+          <button type="submit" className="btn btn-primary">
+            <IconCheck size={16} /> Enregistrer
+          </button>
         </form>
       ) : null}
 
       <div className="toolbar">
-        <input type="search" placeholder="Rechercher un produit…" value={search} onChange={(e) => setSearch(e.target.value)} className="search-input" />
+        <div className="search-wrap">
+          <IconSearch size={18} />
+          <input type="search" placeholder="Rechercher un produit…" value={search} onChange={(e) => setSearch(e.target.value)} className="search-input" />
+        </div>
         <select value={categorie} onChange={(e) => setCategorie(e.target.value)} className="filter-select">
           <option value="">Toutes catégories</option>
           {CATEGORIES_PRODUIT.map((c) => (
@@ -170,7 +183,7 @@ export default function ProduitsPage() {
       {loading ? (
         <Spinner />
       ) : produits.length === 0 ? (
-        <EmptyState>Aucun produit trouvé.</EmptyState>
+        <EmptyState icon={IconBox}>Aucun produit trouvé.</EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="table">
@@ -205,12 +218,12 @@ export default function ProduitsPage() {
                     <td className="row-actions">
                       {canWrite ? (
                         <button type="button" className="btn btn-ghost btn-sm" onClick={() => openEdit(p)}>
-                          Modifier
+                          <IconEdit size={15} /> Modifier
                         </button>
                       ) : null}
                       {canDelete ? (
                         <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(p)}>
-                          Supprimer
+                          <IconTrash size={15} /> Supprimer
                         </button>
                       ) : null}
                     </td>
